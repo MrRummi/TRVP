@@ -1,0 +1,765 @@
+:root {
+ /* Обновлённая цветовая палитра */
+ --dark-primary: #4a2387;         /* Тёмно-фиолетовый акцент */
+ --primary: #8753c2;             /* Основной фиолетовый */
+ --light-primary: #ecdff8;       /* Светлый оттенок фиолетового */
+ --additional: #2a2a2a;          /* Дополнительный цвет (почти чёрный) */
+ --black: #1c1c1c;               /* Почти чёрный */
+ --grey: #c2c2c2;                /* Светло-серый */
+ --light-grey: #f5f5f5;          /* Практически белый */
+ --white: #ffffff;               /* Чистый белый фон */
+  
+ /* Кнопка удаления */
+ --delete-primary: #b52d39;       /* Тёмно-красный */
+ --delete-light-primary: #f5cacf; /* Светлый красно-розовый */
+  
+ /* Радиус скругления */
+ --border-radius: 12px;
+ --border-radius-inner: 16px;
+}
+  
+* {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ color: var(--black);
+}
+  
+html {
+ scroll-behavior: smooth;
+}
+  
+body {
+ position: relative;
+ min-height: calc(100vh - 80px);
+ margin: 0;
+ font-family: "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell",
+   "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+ -webkit-font-smoothing: antialiased;
+ -moz-osx-font-smoothing: grayscale;
+ background-color: var(--white);
+}
+  
+p {
+ display: inline-block;
+ margin: 0 10px 0 0;
+}
+  
+h1 {
+ font-size: clamp(20px, 2.1vw, 24px);
+ white-space: nowrap;
+ color: var(--primary);
+ font-weight: 600;
+ font-style: normal;
+ display: inline-block;
+}
+  
+h2 {
+ font-size: clamp(16px, 2vw, 20px);
+ white-space: nowrap;
+ color: var(--black);
+ font-family: "Roboto Condensed", serif;
+}
+  
+h3 {
+ font-size: clamp(14px, 1.8vw, 18px);
+ margin-top: 1rem;
+ color: var(--additional);
+ margin-bottom: 10px;
+ font-family: "Roboto Condensed", serif;
+}
+  
+/* Шапка (Header) */
+header {
+ height: 80px;
+ width: 100%;
+ padding: 10px 30px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ position: relative;
+ background-color: var(--white);
+ box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.1);
+}
+  
+.header-block-right-part {
+ height: 100%;
+ display: inline-flex;
+ align-items: center;
+}
+  
+.header-block-left-part {
+ display: flex;
+ align-items: center;
+  
+ & h1:not(:first-child) {
+   margin-left: 1rem;
+ }
+  
+ & img {
+   height: 80px;
+ }
+}
+  
+.header-block-right-part-avatar {
+ height: 50px;
+ width: 50px;
+ object-fit: cover;
+ border-radius: 50%;
+}
+  
+.header-block-right-part-name {
+ margin-left: 10px;
+ color: var(--primary);
+}
+  
+/* Основной контент (Main) */
+.main-block {
+ padding: 30px;
+ margin-top: 0;
+}
+
+/* Кнопки меню */
+.main-block-menu {
+ display: flex;
+ justify-content: flex-start;
+ flex: 1 1 auto;
+ position: relative;
+ padding: 0.5rem;
+ background: var(--white);
+ box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+ margin-bottom: 20px;
+  
+ & > button:not(:last-child) {
+   margin-right: 1rem;
+ }
+}
+  
+/* Стили для кнопок */
+.filed-button {
+ height: 40px;
+ border: none;
+ background: var(--primary);
+ color: var(--white);
+ cursor: pointer;
+ outline: none;
+ padding: 0 1.5rem;
+ border-radius: 20px;
+ transition: background-color 0.3s ease;
+  
+ &:hover {
+   background-color: var(--dark-primary);
+ }
+}
+  
+.grey-button {
+ height: 40px;
+ border: none;
+ background: var(--grey);
+ color: var(--black);
+ padding: 0 1.5rem;
+ cursor: pointer;
+ outline: none;
+ border-radius: 20px;
+ transition: opacity 0.3s ease;
+  
+ &:hover {
+   opacity: 0.8;
+ }
+}
+  
+.unfiled-button {
+ height: 40px;
+ background: none;
+ border: 2px solid var(--primary);
+ color: var(--primary);
+ padding: 0 1.5rem;
+ cursor: pointer;
+ outline: none;
+ border-radius: 20px;
+ transition: background-color 0.3s ease;
+  
+ &:hover {
+   background-color: var(--light-primary);
+ }
+}
+  
+.red-button {
+ height: 40px;
+ border: none;
+ background: none;
+ border: 2px solid var(--delete-primary);
+ color: var(--delete-primary);
+ padding: 0 1.5rem;
+ cursor: pointer;
+ outline: none;
+ border-radius: 20px;
+
+transition: background-color 0.3s ease;
+  
+ &:hover {
+   background-color: var(--delete-light-primary);
+ }
+}
+  
+/* Футер */
+footer {
+ position: relative;
+ bottom: 0;
+ width: 100%;
+ height: 80px;
+ padding: 10px 30px;
+ background-color: var(--additional);
+ color: var(--light-grey);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+}
+  
+/* ========================================================================= */
+/* Стили для карточки цветка в Main.jsx (FlowerCard) */
+/* ========================================================================= */
+
+.main-block-list {
+    display: grid;
+    /* Создаем 3 колонки, каждая из которых занимает равное место */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; /* Расстояние между карточками */
+    padding: 30px;
+}
+
+/* Медиа-запросы для списка цветов */
+@media (min-width: 2200px) {
+ .main-block-list {
+   justify-content: space-around;
+ }
+}
+  
+@media (min-width: 1800px) {
+ .main-block-list {
+   justify-content: space-between;
+ }
+}
+  
+@media (max-width: 1280px) {
+ .main-block-list {
+   grid-template-columns: repeat(2, 1fr); /* 2 колонки на средних экранах */
+ }
+}
+@media (max-width: 800px) {
+ .main-block-list {
+   grid-template-columns: 1fr; /* 1 колонка на маленьких экранах */
+   padding: 15px;
+ }
+}
+
+
+.flower-card {
+    background: var(--light-grey);
+    border: 1px solid var(--grey);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden; /* Для работы скругления углов у изображения */
+}
+
+.flower-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.card-image-container {
+    width: 100%;
+    padding-top: 75%; /* Соотношение сторон 4:3 */
+    position: relative;
+    margin-bottom: 15px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.flower-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.flower-card:hover .flower-image {
+    transform: scale(1.05);
+}
+
+.flower-card .card-header {
+    text-align: center;
+}
+
+.flower-card .card-header h3 {
+    color: var(--dark-primary);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 5px;
+}
+
+.card-details {
+    padding: 0 15px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--additional);
+}
+.card-details p {
+    display: block; /* Каждая деталь с новой строки */
+    margin: 0 0 5px 0;
+}
+.card-details strong {
+    color: var(--delete-primary);
+    font-weight: 700;
+}
+
+/* ========================================================================= */
+/* Стили для поля ввода количества в карточке (FlowerCard) */
+/* ========================================================================= */
+
+.cart-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding: 10px 15px;
+    background-color: var(--light-grey);
+    border-radius: var(--border-radius);
+}
+
+.quantity-label {
+    font-weight: 500;
+    color: var(--black);
+    margin-right: 10px;
+}
+
+.quantity-input {
+    width: 70px !important;
+    padding: 8px;
+    border: 1px solid var(--grey);
+    border-radius: var(--border-radius-inner);
+    text-align: center;
+    font-size: 1rem;
+    font-weight: bold;
+    -moz-appearance: textfield;
+}
+
+.quantity-input::-webkit-outer-spin-button,
+.quantity-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* ========================================================================= */
+/* Стилизация корзины в Header */
+/* ========================================================================= */
+
+.header-block-cart-icon-container {
+    /* Контейнер для иконки и счетчика */
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    border: 3px solid var(--primary);
+    border-radius: var(--border-radius);
+    background-color: var(--light-primary);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header-block-cart-count {
+    /* Стиль для самого счетчика */
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--dark-primary);
+    line-height: 1;
+}
+
+.header-block-right-part {
+    display: flex;
+    align-items: center;
+}
+
+/* ========================================================================= */
+/* Стили для боковой панели корзины (CartSidebar) */
+/* ========================================================================= */
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 25%;
+    max-width: 400px;
+    height: 100%;
+    background-color: var(--white);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-sidebar.open {
+    transform: translateX(0);
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 2px solid var(--primary);
+    background-color: var(--light-primary);
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    color: var(--dark-primary);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--dark-primary);
+    padding: 0;
+    line-height: 1;
+}
+
+.sidebar-content {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.cart-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--grey);
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.item-name {
+    flex-grow: 1;
+    font-weight: 500;
+}
+
+.item-details {
+    display: flex;
+    gap: 10px;
+    font-size: 0.95rem;
+}
+
+.item-sum {
+    font-weight: 700;
+    color: var(--delete-primary);
+}
+
+.sidebar-footer {
+    padding: 20px;
+    border-top: 2px solid var(--primary);
+    background-color: var(--light-grey);
+    text-align: right;
+}
+
+.total-sum {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.total-sum strong {
+    color: var(--dark-primary);
+}
+
+.confirm-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+}
+
+/* ========================================================================= */
+/* Стили для боковой панели аутентификации (AuthSidebar) */
+/* ========================================================================= */
+
+.auth-sidebar {
+    width: 300px;
+    padding: 0;
+    /* Копируем базовые стили от cart-sidebar, трансформация и позиция */
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    background-color: var(--white);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+}
+.auth-sidebar.open {
+    transform: translateX(0);
+}
+
+.auth-sidebar .sidebar-header {
+    border-bottom: none;
+    padding-bottom: 10px;
+}
+
+.tab-buttons {
+    display: flex;
+    border-bottom: 2px solid var(--grey);
+}
+
+.tab-buttons button {
+    flex-grow: 1;
+    padding: 15px 10px;
+    border: none;
+    background-color: var(--light-grey);
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--black);
+    transition: background-color 0.2s ease, color 0.2s ease;
+    border-radius: 0;
+}
+
+.tab-buttons button:hover {
+    background-color: var(--grey);
+}
+
+.tab-buttons button.active {
+    background-color: var(--white);
+    color: var(--dark-primary);
+    border-bottom: 2px solid var(--dark-primary);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.auth-form input {
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--grey);
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.auth-form .filed-button {
+    margin-top: 10px;
+    padding: 12px;
+}
+
+.error-message {
+    color: var(--delete-primary);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* ========================================================================= */
+/* Стили для кнопок + / - в карточке товара (FlowerCard) */
+/* ========================================================================= */
+
+.cart-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: var(--light-grey);
+    border-radius: var(--border-radius);
+}
+
+.control-button {
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-weight: bold;
+}
+
+.control-button.remove {
+    background-color: var(--delete-primary); /* Используйте ваш цвет для удаления */
+}
+
+.control-button:hover:not(:disabled) {
+    opacity: 0.8;
+}
+
+.control-button:disabled {
+    cursor: not-allowed;
+    background-color: var(--grey);
+}
+
+
+/* ========================================================================= */
+/* Стили для элементов корзины (CartSidebar) */
+/* ========================================================================= */
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--grey);
+    position: relative;
+}
+
+.item-details-container {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    margin-left: 10px; 
+}
+
+/* Иконка-картинка цветка */
+.item-image-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-right: 15px;
+}
+
+/* 3. Иконка быстрого удаления (bin_2.png) */
+.item-delete-icon {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.item-delete-icon:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+
+.item-name {
+    font-weight: 500;
+    flex-grow: 1;
+}
+
+/* 2. Контроллы +/- в корзине */
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    margin-right: 15px;
+}
+
+.control-button-mini {
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    width: 25px;
+    height: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    font-weight: bold;
+    line-height: 1;
+    padding: 0;
+}
+
+.control-button-mini.remove {
+    background-color: var(--delete-primary);
+}
+
+.control-button-mini:hover:not(:disabled) {
+    opacity: 0.8;
+}
+
+.control-button-mini:disabled {
+    cursor: not-allowed;
+    background-color: var(--grey);
+}
+
+.item-quantity {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 8px;
+    min-width: 15px;
+    text-align: center;
+}
+
+/* ========================================================================= */
+/* Обновленные стили для FlowerCard: Кнопки +/- и поле ввода */
+/* ========================================================================= */
+
+/* Контейнер для кнопок +/- и input */
+.cart-controls.mixed-controls {
+    /* Меняем на равномерное распределение, чтобы input был в центре */
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: var(--light-grey);
+    border-radius: var(--border-radius);
+    width: 100%; /* Занимает всю ширину карточки */
+}
+
+/* Стили для кнопок +/- */
+.control-button {
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-weight: bold;
+    flex-shrink: 0; /* Чтобы кнопки не сжимались */
+}
+
+/* Стиль для поля ввода */
+.quantity-input-mixed {
+    width: 80px; /* Фиксированная ширина */
+    padding: 8px 0;
+    border: 1px solid var(--grey);
+    border-radius: var(--border-radius-inner);
+    text-align: center;
+    font-size: 1rem;
+    font-weight: bold;
+    margin: 0 5px;
+    /* Убираем стрелки в Firefox */
+    -moz-appearance: textfield; 
+}
+
+/* Убираем стрелки в Chrome/Safari/Edge */
+.quantity-input-mixed::-webkit-outer-spin-button,
+.quantity-input-mixed::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Удаляем старый .cart-quantity, если он был для span */
+/* span.cart-quantity { display: none; } */
